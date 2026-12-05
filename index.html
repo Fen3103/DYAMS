@@ -140,23 +140,22 @@
   .boton-claro { background: var(--superficie); color: var(--tinta); border: 2px solid var(--azul); }
   .boton-claro:hover { background: var(--fondo); }
   .precio-normal { margin: 32px 0 0; color: var(--suave); }
-  .ver-regalos { display: block; width: 100%; margin: -4px 0 22px; padding: 14px 18px; border: 2px dashed var(--franja); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+  .ver-regalos { display: inline-block; margin: -4px 0 22px; padding: 10px 16px; border: 2px dashed var(--franja); border-radius: 12px; color: inherit; font-weight: 700; text-decoration: none; }
   .ver-regalos:hover { background: rgba(242, 169, 59, 0.12); }
-  .regalos { border: 0; border-radius: 16px; padding: 0; width: min(880px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: #FFFFFF; color: #0E1A3A; }
-  .regalos::backdrop { background: rgba(6, 12, 30, 0.6); }
-  .regalos .dentro { padding: clamp(18px, 3vw, 30px); }
-  .regalos h2 { margin: 0 40px 6px 0; }
-  .regalos .sub { margin: 0 0 18px; color: #4E5B78; }
-  .regalos .cerrar { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #EDF1F8; color: #0E1A3A; font-size: 24px; cursor: pointer; }
-  .lista-regalos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-  .lista-regalos li { display: flex; flex-direction: column; border: 1px solid #D3DAE8; border-radius: 12px; overflow: hidden; }
-  .lista-regalos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #FFFFFF; border-bottom: 1px solid #D3DAE8; }
+  .regalos { margin-top: 40px; scroll-margin-top: 90px; }
+  .regalos h2 { margin: 0 0 6px; }
+  .regalos .sub { margin: 0 0 18px; color: var(--suave); }
+  .lista-regalos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .lista-regalos li { display: flex; flex-direction: column; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; background: var(--superficie); }
+  .lista-regalos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #FFFFFF; }
   .lista-regalos .texto { display: flex; flex-direction: column; gap: 6px; padding: 14px; flex: 1; }
   .lista-regalos h3 { margin: 0; font-size: 18px; }
-  .lista-regalos p { margin: 0; color: #4E5B78; font-size: 15px; flex: 1; }
+  .lista-regalos p { margin: 0; color: var(--suave); font-size: 15px; flex: 1; }
   .lista-regalos a { margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; background: #F2A93B; color: #1B1406; font-weight: 700; text-decoration: none; text-align: center; padding: 6px 10px; }
   .lista-regalos a:hover { background: #D98E1F; }
-  .regalos .nota { margin: 16px 0 0; color: #4E5B78; font-size: 14px; }
+  .regalos .nota { margin: 16px 0 0; color: var(--suave); font-size: 14px; }
+  .datos-regalo { margin-top: 14px; max-width: 460px; padding: 12px 14px; border: 2px solid var(--franja); border-radius: 12px; color: var(--tinta); font-size: 16px; }
+  .datos-regalo a { color: inherit; font-weight: 700; white-space: nowrap; text-decoration-color: var(--franja); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .precio-normal strong { color: var(--tinta); }
   @media (prefers-color-scheme: dark) {
     .lugares li:not(.ocupado) { border-color: #6F8BDA; color: #9DB2EC; }
@@ -321,6 +320,7 @@
         <p class="bajada">Cobra, factura a Hacienda, lleva el inventario y el horario de tu personal. Funciona aunque se vaya el internet.</p>
         <a class="boton-descargar" href="https://github.com/Fen3103/DYAMS/releases/latest/download/DYAMS-ERP-Setup.exe">Descargar para Windows <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>
         <p class="datos"><a href="#prueba"><strong>Prueba gratis</strong></a> para Windows 10 y 11 (64 bits). Versión <strong>2.0.0</strong>, 57 MB.</p>
+        <p class="datos datos-regalo"><strong>Plan anual con regalo:</strong> escáner, impresora portátil, teclado y mouse o la página web de tu negocio. <a href="#regalos">Ver los regalos →</a></p>
       </div>
 
       <div class="escena">
@@ -368,7 +368,7 @@
         <div>
           <h2 id="titulo-prueba">Prueba gratis para los primeros 10 negocios</h2>
           <p class="intro">Esta es la versión de prueba de DYAMS. Los primeros 10 negocios que se sumen la usan <b>3 meses gratis</b> y después pagan <b>₡7 500 al mes durante un año</b>, en vez de ₡11 900. Si pagas el año completo (₡90 000), te llevas <b>un regalo para tu negocio</b>.</p>
-          <button type="button" class="ver-regalos" id="verRegalos">¿Te interesa el año completo? Toca aquí para ver los regalos disponibles</button>
+          <a class="ver-regalos" href="#regalos">Mira los regalos del plan anual ↓</a>
           <ul class="incluye">
             <li>Al apartar tu lugar te damos tu código de activación: sin él, DYAMS no abre.</li>
             <li>Te lo instalamos y te enseñamos a usarlo.</li>
@@ -391,6 +391,33 @@
         </div>
       </div>
       <p class="precio-normal">Después de la oferta: <strong>₡11 900 al mes</strong> o <strong>₡119 000 al año</strong> (dos meses gratis). IVA incluido.</p>
+      <div class="regalos" id="regalos" aria-labelledby="titulo-regalos">
+    <h2 id="titulo-regalos">Regalos del plan anual</h2>
+      <p class="sub">Pagas el año completo (₡90 000) y escoges uno de estos para tu negocio.</p>
+      <ul class="lista-regalos">
+        <li>
+          <img src="regalos/escaner.svg" alt="Dibujo de un escáner de códigos con base" width="640" height="480" loading="lazy">
+          <div class="texto"><h3>Escáner de códigos</h3><p>Lee códigos de barras y QR, incluso en la pantalla del celular. Con base para dejarlo apoyado y cobrar con las manos libres.</p>
+          <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20el%20esc%C3%A1ner%20de%20c%C3%B3digos%20de%20regalo">Quiero este</a></div>
+        </li>
+        <li>
+          <img src="regalos/impresora.svg" alt="Dibujo de una impresora portátil de tiquetes" width="640" height="480" loading="lazy">
+          <div class="texto"><h3>Impresora portátil</h3><p>Imprime tiquetes en el mostrador o donde estés, sin tinta: usa papel térmico.</p>
+          <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20la%20impresora%20port%C3%A1til%20de%20regalo">Quiero este</a></div>
+        </li>
+        <li>
+          <img src="regalos/teclado.svg" alt="Dibujo de un teclado mecánico y un mouse" width="640" height="480" loading="lazy">
+          <div class="texto"><h3>Teclado mecánico y mouse</h3><p>Teclas firmes que no se traban, para la caja que se usa todo el día.</p>
+          <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20el%20teclado%20y%20mouse%20de%20regalo">Quiero este</a></div>
+        </li>
+        <li>
+          <img src="regalos/pagina-web.svg" alt="Idea de una página web de negocio en computadora y celular" width="640" height="480" loading="lazy">
+          <div class="texto"><h3>Página web de tu negocio</h3><p>Tu menú o catálogo, horario, ubicación y pedidos que te llegan directo al WhatsApp.</p>
+          <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20la%20p%C3%A1gina%20web%20de%20regalo">Quiero este</a></div>
+        </li>
+      </ul>
+      <p class="nota">Las imágenes son ilustrativas: la marca y el modelo dependen de lo que haya disponible. Un regalo por negocio.</p>
+      </div>
     </section>
 
     <section id="instalar" class="apartado" aria-labelledby="titulo-instalar">
@@ -474,7 +501,8 @@
       apartados.forEach((a) => a.classList.toggle('activo', a === actual));
       enlaces.forEach((e) => e.hash === '#' + actual.id ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
       document.title = actual.id === 'inicio' ? 'DYAMS ERP · Descargar' : `${enlaces.find((e) => e.hash === '#' + actual.id)?.textContent ?? ''} · DYAMS ERP`;
-      if (desplazar) window.scrollTo({ top: 0 });
+      if (id === 'regalos') document.getElementById('regalos').scrollIntoView();
+      else if (desplazar) window.scrollTo({ top: 0 });
     };
     window.addEventListener('hashchange', () => mostrar(true));
     mostrar(false);
@@ -499,47 +527,6 @@
       : `Queda${quedan === 1 ? '' : 'n'} <strong>${quedan} de 10</strong> lugar${quedan === 1 ? '' : 'es'}`;
     document.getElementById('apartar').hidden = quedan === 0;
     document.getElementById('lleno').hidden = quedan !== 0;
-  })();
-</script>
-<dialog class="regalos" id="regalos" aria-labelledby="titulo-regalos">
-  <div class="dentro">
-    <button type="button" class="cerrar" id="cerrarRegalos" aria-label="Cerrar">×</button>
-    <h2 id="titulo-regalos">Regalos del plan anual</h2>
-    <p class="sub">Pagas el año completo (₡90 000) y escoges uno de estos para tu negocio.</p>
-    <ul class="lista-regalos">
-      <li>
-        <img src="regalos/escaner.svg" alt="Dibujo de un escáner de códigos con base" width="640" height="480" loading="lazy">
-        <div class="texto"><h3>Escáner de códigos</h3><p>Lee códigos de barras y QR, incluso en la pantalla del celular. Con base para dejarlo apoyado y cobrar con las manos libres.</p>
-        <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20el%20esc%C3%A1ner%20de%20c%C3%B3digos%20de%20regalo">Quiero este</a></div>
-      </li>
-      <li>
-        <img src="regalos/impresora.svg" alt="Dibujo de una impresora portátil de tiquetes" width="640" height="480" loading="lazy">
-        <div class="texto"><h3>Impresora portátil</h3><p>Imprime tiquetes en el mostrador o donde estés, sin tinta: usa papel térmico.</p>
-        <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20la%20impresora%20port%C3%A1til%20de%20regalo">Quiero este</a></div>
-      </li>
-      <li>
-        <img src="regalos/teclado.svg" alt="Dibujo de un teclado mecánico y un mouse" width="640" height="480" loading="lazy">
-        <div class="texto"><h3>Teclado mecánico y mouse</h3><p>Teclas firmes que no se traban, para la caja que se usa todo el día.</p>
-        <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20el%20teclado%20y%20mouse%20de%20regalo">Quiero este</a></div>
-      </li>
-      <li>
-        <img src="regalos/pagina-web.svg" alt="Idea de una página web de negocio en computadora y celular" width="640" height="480" loading="lazy">
-        <div class="texto"><h3>Página web de tu negocio</h3><p>Tu menú o catálogo, horario, ubicación y pedidos que te llegan directo al WhatsApp.</p>
-        <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20la%20p%C3%A1gina%20web%20de%20regalo">Quiero este</a></div>
-      </li>
-    </ul>
-    <p class="nota">Las imágenes son ilustrativas: la marca y el modelo dependen de lo que haya disponible. Un regalo por negocio.</p>
-  </div>
-</dialog>
-<script>
-  (() => {
-    const ventana = document.getElementById('regalos');
-    document.getElementById('verRegalos').addEventListener('click', () => ventana.showModal());
-    document.getElementById('cerrarRegalos').addEventListener('click', () => ventana.close());
-    ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
-    const abrirSiPide = () => { if (location.hash === '#regalos' && !ventana.open) ventana.showModal(); };
-    window.addEventListener('hashchange', abrirSiPide);
-    abrirSiPide();
   })();
 </script>
 </body>
