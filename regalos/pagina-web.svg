@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Idea de una página web de negocio en computadora y celular">
+  <rect width="640" height="480" fill="#EDF1F8"/>
+  <!-- computadora -->
+  <rect x="60" y="56" width="430" height="300" rx="14" fill="#0E1A3A"/>
+  <rect x="72" y="68" width="406" height="276" rx="6" fill="#FFFFFF"/>
+  <rect x="72" y="68" width="406" height="22" fill="#D3DAE8"/>
+  <circle cx="86" cy="79" r="4" fill="#FFFFFF"/><circle cx="99" cy="79" r="4" fill="#FFFFFF"/><circle cx="112" cy="79" r="4" fill="#FFFFFF"/>
+  <rect x="130" y="73" width="200" height="12" rx="6" fill="#FFFFFF"/>
+  <!-- portada -->
+  <rect x="72" y="90" width="406" height="104" fill="#1E3A8A"/>
+  <rect x="92" y="110" width="150" height="16" rx="5" fill="#F2A93B"/>
+  <rect x="92" y="134" width="190" height="8" rx="4" fill="#FFFFFF" opacity=".8"/>
+  <rect x="92" y="148" width="160" height="8" rx="4" fill="#FFFFFF" opacity=".8"/>
+  <rect x="92" y="166" width="76" height="18" rx="6" fill="#F2A93B"/>
+  <circle cx="400" cy="142" r="38" fill="#FFFFFF" opacity=".15"/>
+  <circle cx="400" cy="142" r="24" fill="#F2A93B"/>
+  <!-- catálogo -->
+  <g fill="#EDF1F8">
+    <rect x="92" y="208" width="114" height="118" rx="8"/><rect x="218" y="208" width="114" height="118" rx="8"/><rect x="344" y="208" width="114" height="118" rx="8"/>
+  </g>
+  <g fill="#C9D3E6"><rect x="100" y="216" width="98" height="56" rx="6"/><rect x="226" y="216" width="98" height="56" rx="6"/><rect x="352" y="216" width="98" height="56" rx="6"/></g>
+  <g fill="#0E1A3A" opacity=".7"><rect x="100" y="280" width="70" height="7" rx="3"/><rect x="226" y="280" width="62" height="7" rx="3"/><rect x="352" y="280" width="76" height="7" rx="3"/></g>
+  <g fill="#1E3A8A"><rect x="100" y="300" width="52" height="16" rx="5"/><rect x="226" y="300" width="52" height="16" rx="5"/><rect x="352" y="300" width="52" height="16" rx="5"/></g>
+  <!-- base de la computadora -->
+  <path d="M230 356 L320 356 L330 392 L220 392 Z" fill="#24356A"/>
+  <rect x="190" y="390" width="170" height="12" rx="6" fill="#0E1A3A"/>
+  <!-- celular -->
+  <rect x="438" y="150" width="150" height="290" rx="22" fill="#0E1A3A"/>
+  <rect x="448" y="166" width="130" height="258" rx="12" fill="#FFFFFF"/>
+  <rect x="448" y="166" width="130" height="86" rx="12" fill="#1E3A8A"/>
+  <rect x="448" y="236" width="130" height="16" fill="#1E3A8A"/>
+  <rect x="462" y="184" width="80" height="12" rx="4" fill="#F2A93B"/>
+  <rect x="462" y="204" width="96" height="6" rx="3" fill="#FFFFFF" opacity=".8"/>
+  <rect x="462" y="216" width="74" height="6" rx="3" fill="#FFFFFF" opacity=".8"/>
+  <g fill="#EDF1F8"><rect x="460" y="264" width="106" height="40" rx="6"/><rect x="460" y="312" width="106" height="40" rx="6"/></g>
+  <g fill="#C9D3E6"><rect x="466" y="270" width="28" height="28" rx="4"/><rect x="466" y="318" width="28" height="28" rx="4"/></g>
+  <g fill="#0E1A3A" opacity=".7"><rect x="502" y="276" width="54" height="6" rx="3"/><rect x="502" y="324" width="46" height="6" rx="3"/></g>
+  <!-- botón de pedido por WhatsApp -->
+  <rect x="460" y="372" width="106" height="34" rx="17" fill="#25A244"/>
+  <path d="M480 396 l3 -7 a10 10 0 1 1 4 4 Z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="498" y="385" width="54" height="8" rx="4" fill="#FFFFFF"/>
+</svg>

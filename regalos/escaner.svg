@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Dibujo de un escáner de códigos en su base leyendo un código de barras">
+  <rect width="640" height="480" fill="#EDF1F8"/>
+  <!-- caja de producto con código de barras -->
+  <rect x="58" y="268" width="170" height="150" rx="10" fill="#FFFFFF"/>
+  <rect x="58" y="268" width="170" height="34" rx="10" fill="#F2A93B"/>
+  <rect x="58" y="290" width="170" height="12" fill="#F2A93B"/>
+  <g fill="#0E1A3A">
+    <rect x="80" y="320" width="5" height="62"/><rect x="90" y="320" width="3" height="62"/><rect x="97" y="320" width="7" height="62"/>
+    <rect x="108" y="320" width="3" height="62"/><rect x="116" y="320" width="6" height="62"/><rect x="126" y="320" width="3" height="62"/>
+    <rect x="133" y="320" width="8" height="62"/><rect x="145" y="320" width="3" height="62"/><rect x="152" y="320" width="5" height="62"/>
+    <rect x="161" y="320" width="3" height="62"/><rect x="168" y="320" width="7" height="62"/><rect x="179" y="320" width="3" height="62"/>
+    <rect x="186" y="320" width="5" height="62"/><rect x="195" y="320" width="4" height="62"/>
+  </g>
+  <rect x="80" y="390" width="120" height="8" rx="4" fill="#C9D3E6"/>
+  <!-- luz de lectura -->
+  <path d="M300 150 L80 340 L206 362 Z" fill="#E5484D" opacity=".16"/>
+  <path d="M74 351 L212 351" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>
+  <!-- sombra -->
+  <ellipse cx="420" cy="430" rx="150" ry="14" fill="#0E1A3A" opacity=".12"/>
+  <!-- base -->
+  <path d="M292 424 L318 352 C326 332 344 322 366 322 L476 322 C498 322 516 334 524 354 L550 424 Z" fill="#1B2A55"/>
+  <path d="M322 356 L520 356" stroke="#2F4486" stroke-width="4"/>
+  <!-- mango -->
+  <path d="M368 168 C394 214 418 268 432 336 L382 344 C368 284 348 232 324 190 Z" fill="#0E1A3A"/>
+  <path d="M356 192 C376 232 392 276 402 324" stroke="#2F4486" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- gatillo -->
+  <path d="M334 206 C326 226 326 244 334 262" stroke="#1E3A8A" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <!-- cabeza -->
+  <path d="M268 132 C276 102 300 86 330 88 L428 98 C456 100 472 124 466 150 L458 182 C454 200 438 210 418 208 L304 198 C280 196 262 176 266 152 Z" fill="#1E3A8A"/>
+  <path d="M300 102 L420 112" stroke="#5B7BD5" stroke-width="7" stroke-linecap="round"/>
+  <!-- ventana de lectura -->
+  <path d="M268 140 C270 116 284 100 302 96 L314 98 L294 196 C276 192 264 172 268 140 Z" fill="#0B1430"/>
+  <rect x="284" y="128" width="10" height="34" rx="4" fill="#E5484D"/>
+  <circle cx="390" cy="152" r="8" fill="#F2A93B"/>
+</svg>
