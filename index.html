@@ -469,7 +469,8 @@
     document.documentElement.classList.add('con-apartados');
     const mostrar = (desplazar) => {
       const id = location.hash.slice(1);
-      const actual = apartados.find((a) => a.id === id) ?? apartados[0];
+      // #regalos (enlace desde DYAMS) muestra la prueba gratis con la lista de regalos abierta.
+      const actual = apartados.find((a) => a.id === (id === 'regalos' ? 'prueba' : id)) ?? apartados[0];
       apartados.forEach((a) => a.classList.toggle('activo', a === actual));
       enlaces.forEach((e) => e.hash === '#' + actual.id ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
       document.title = actual.id === 'inicio' ? 'DYAMS ERP · Descargar' : `${enlaces.find((e) => e.hash === '#' + actual.id)?.textContent ?? ''} · DYAMS ERP`;
@@ -536,6 +537,9 @@
     document.getElementById('verRegalos').addEventListener('click', () => ventana.showModal());
     document.getElementById('cerrarRegalos').addEventListener('click', () => ventana.close());
     ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
+    const abrirSiPide = () => { if (location.hash === '#regalos' && !ventana.open) ventana.showModal(); };
+    window.addEventListener('hashchange', abrirSiPide);
+    abrirSiPide();
   })();
 </script>
 </body>
