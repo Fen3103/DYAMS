@@ -157,6 +157,34 @@
   .datos-regalo { margin-top: 14px; max-width: 460px; padding: 12px 14px; border: 2px solid var(--franja); border-radius: 12px; color: var(--tinta); font-size: 16px; }
   .datos-regalo a { color: inherit; font-weight: 700; white-space: nowrap; text-decoration-color: var(--franja); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   .precio-normal strong { color: var(--tinta); }
+
+  /* Planes: los tres traen todo DYAMS; cambia cuánto dura, cuánto cuesta y el regalo. */
+  .planes-intro { max-width: 62ch; }
+  .planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 28px 0 0; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 14px; padding: 26px 24px; border: 1px solid var(--linea); border-radius: 14px; background: var(--superficie); }
+  .plan h3 { margin: 0; font: 800 1.35rem/1.2 "Bricolage Grotesque", sans-serif; }
+  .plan .para { margin: -8px 0 0; color: var(--suave); }
+  .plan .monto { margin: 0; font: 800 2.3rem/1 "Bricolage Grotesque", sans-serif; }
+  .plan .monto small { font: 400 1rem/1 "Atkinson Hyperlegible", sans-serif; color: var(--suave); margin-left: 4px; }
+  .plan dl { margin: 0; display: grid; gap: 10px; flex: 1; }
+  .plan dl div { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--linea); }
+  .plan dt { font-size: 0.9rem; color: var(--suave); }
+  .plan dd { margin: 0; font-weight: 700; }
+  .plan dd.no { font-weight: 400; color: var(--suave); }
+  .plan .boton { justify-content: center; }
+  .plan-prueba { border-style: dashed; border-width: 2px; border-color: var(--azul); }
+  .plan-anual { border: 3px solid var(--franja); position: relative; }
+  .plan-anual .sello { position: absolute; top: -14px; left: 22px; margin: 0; padding: 5px 12px; border-radius: 999px; background: var(--franja); color: #1B1406; font-weight: 700; font-size: 0.9rem; }
+  .fundador { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(242, 169, 59, 0.14); font-size: 0.95rem; }
+  .fundador a { color: inherit; font-weight: 700; }
+  .todo-incluido { margin-top: 36px; padding: 24px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linea); }
+  .todo-incluido h3 { margin: 0 0 4px; font: 800 1.25rem/1.3 "Bricolage Grotesque", sans-serif; }
+  .todo-incluido > p { margin: 0 0 16px; color: var(--suave); }
+  .todo-incluido ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; }
+  .todo-incluido li { position: relative; padding-left: 30px; }
+  .todo-incluido li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 18px; height: 10px; border-radius: 2px 999px 999px 2px; background: var(--franja); }
+  @media (max-width: 860px) { .planes { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+  @media (prefers-color-scheme: dark) { .plan-prueba { border-color: #6F8BDA; } }
   @media (prefers-color-scheme: dark) {
     .lugares li:not(.ocupado) { border-color: #6F8BDA; color: #9DB2EC; }
     .boton-claro { border-color: #6F8BDA; }
@@ -306,7 +334,8 @@
     </a>
     <nav class="navegacion" aria-label="Secciones">
       <a href="#inicio">Inicio</a>
-      <a href="#prueba">Prueba gratis</a>
+      <a href="#planes">Planes</a>
+      <a href="#prueba">Primeros 10</a>
       <a href="#instalar">Instalar</a>
       <a href="#celular">Celular</a>
     </nav>
@@ -319,7 +348,7 @@
         <h1>Todo tu negocio en una sola computadora</h1>
         <p class="bajada">Cobra, factura a Hacienda, lleva el inventario y el horario de tu personal. Funciona aunque se vaya el internet.</p>
         <a class="boton-descargar" href="https://github.com/Fen3103/DYAMS/releases/latest/download/DYAMS-ERP-Setup.exe">Descargar para Windows <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>
-        <p class="datos"><a href="#prueba"><strong>Prueba gratis</strong></a> para Windows 10 y 11 (64 bits). Versión <strong>2.0.0</strong>, 57 MB.</p>
+        <p class="datos"><a href="#planes"><strong>Prueba 14 días gratis</strong></a> para Windows 10 y 11 (64 bits). Versión <strong>2.0.0</strong>, 57 MB.</p>
         <p class="datos datos-regalo"><strong>Plan anual con regalo:</strong> escáner, impresora portátil, teclado y mouse o la página web de tu negocio. <a href="#regalos">Ver los regalos →</a></p>
       </div>
 
@@ -363,11 +392,77 @@
       </div>
     </section>
 
+    <section id="planes" class="apartado" aria-labelledby="titulo-planes">
+      <h2 id="titulo-planes">Planes</h2>
+      <p class="intro planes-intro">No hay versión básica ni pro: los tres planes traen <b>todo DYAMS</b>. Lo único que cambia es cuánto dura, cuánto pagas y si te llevas un regalo.</p>
+      <div class="planes">
+        <article class="plan plan-prueba" aria-labelledby="plan-prueba">
+          <h3 id="plan-prueba">Prueba</h3>
+          <p class="para">Para conocerlo con tu negocio real.</p>
+          <p class="monto">₡0<small>14 días</small></p>
+          <dl>
+            <div><dt>Dura</dt><dd>14 días, sin pagar nada</dd></div>
+            <div><dt>Funciones</dt><dd>Acceso completo a todos los módulos, igual que los planes pagados</dd></div>
+            <div><dt>Computadoras</dt><dd>Hasta 4 con el mismo código</dd></div>
+            <div><dt>Al terminar</dt><dd>Escoges mensual o anual. Tus ventas y productos se quedan.</dd></div>
+            <div><dt>Regalo</dt><dd class="no">No incluye</dd></div>
+          </dl>
+          <a class="boton boton-claro" href="https://wa.me/50684371131?text=Hola%2C%20quiero%20la%20prueba%20de%2014%20d%C3%ADas%20de%20DYAMS">Pedir la prueba</a>
+        </article>
+        <article class="plan" aria-labelledby="plan-mensual">
+          <h3 id="plan-mensual">Mensual</h3>
+          <p class="para">Pagas mes a mes, sin contrato.</p>
+          <p class="monto">₡11 900<small>al mes</small></p>
+          <dl>
+            <div><dt>Dura</dt><dd>1 mes; lo renuevas cuando pagas</dd></div>
+            <div><dt>Funciones</dt><dd>Acceso completo a todos los módulos</dd></div>
+            <div><dt>Computadoras</dt><dd>Hasta 4 con el mismo código</dd></div>
+            <div><dt>En un año</dt><dd>₡142 800</dd></div>
+            <div><dt>Regalo</dt><dd class="no">No incluye</dd></div>
+          </dl>
+          <p class="fundador">Primeros 10 negocios: <b>₡7 500 al mes</b> durante un año. <a href="#prueba">Ver la oferta</a></p>
+          <a class="boton" href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20mensual%20de%20DYAMS">Quiero el mensual</a>
+        </article>
+        <article class="plan plan-anual" aria-labelledby="plan-anual">
+          <p class="sello">Dos meses gratis</p>
+          <h3 id="plan-anual">Anual</h3>
+          <p class="para">Pagas una vez y te olvidas por un año.</p>
+          <p class="monto">₡119 000<small>al año</small></p>
+          <dl>
+            <div><dt>Dura</dt><dd>12 meses</dd></div>
+            <div><dt>Funciones</dt><dd>Acceso completo a todos los módulos</dd></div>
+            <div><dt>Computadoras</dt><dd>Hasta 4 con el mismo código</dd></div>
+            <div><dt>Ahorras</dt><dd>₡23 800 frente al mensual</dd></div>
+            <div><dt>Regalo</dt><dd>Siempre incluido: escáner, impresora portátil, teclado y mouse o página web, y más opciones con el tiempo. <a href="#regalos">Ver regalos</a></dd></div>
+          </dl>
+          <p class="fundador">Primeros 10 negocios: <b>₡90 000 el año</b>, también con regalo. <a href="#prueba">Ver la oferta</a></p>
+          <a class="boton boton-franja" href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS">Quiero el anual</a>
+        </article>
+      </div>
+      <p class="precio-normal">Precios con IVA incluido. Pagas por SINPE Móvil o transferencia y te mandamos tu código de activación por WhatsApp.</p>
+
+      <div class="todo-incluido">
+        <h3>Lo que traen los tres planes</h3>
+        <p>Nada queda bloqueado según el plan.</p>
+        <ul>
+          <li>Caja con efectivo, tarjeta y SINPE</li>
+          <li>Factura electrónica de Hacienda (versión 4.4)</li>
+          <li>Inventario con CABYS y aviso de lo que se acaba</li>
+          <li>Clientes, crédito y apartados</li>
+          <li>Personal con su PIN: entrada, salida y horas extra</li>
+          <li>Cierres de caja y reportes</li>
+          <li>DYAMS Móvil: el celular como otra caja</li>
+          <li>Sigue vendiendo sin internet</li>
+          <li>Actualizaciones sin costo</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="prueba" class="apartado banda" aria-labelledby="titulo-prueba">
       <div class="oferta">
         <div>
-          <h2 id="titulo-prueba">Prueba gratis para los primeros 10 negocios</h2>
-          <p class="intro">Esta es la versión de prueba de DYAMS. Los primeros 10 negocios que se sumen la usan <b>3 meses gratis</b> y después pagan <b>₡7 500 al mes durante un año</b>, en vez de ₡11 900. Si pagas el año completo (₡90 000), te llevas <b>un regalo para tu negocio</b>.</p>
+          <h2 id="titulo-prueba">Oferta para los primeros 10 negocios</h2>
+          <p class="intro">Esta es la versión de prueba de DYAMS. Los primeros 10 negocios que se sumen la usan <b>3 meses gratis</b> y después pagan <b>₡7 500 al mes durante un año</b>, en vez de ₡11 900. Si pagas el año completo (₡90 000), también te llevas <b>un regalo para tu negocio</b>, como todo plan anual.</p>
           <a class="ver-regalos" href="#regalos">Mira los regalos del plan anual ↓</a>
           <ul class="incluye">
             <li>Al apartar tu lugar te damos tu código de activación: sin él, DYAMS no abre.</li>
@@ -393,7 +488,7 @@
       <p class="precio-normal">Después de la oferta: <strong>₡11 900 al mes</strong> o <strong>₡119 000 al año</strong> (dos meses gratis). IVA incluido.</p>
       <div class="regalos" id="regalos" aria-labelledby="titulo-regalos">
     <h2 id="titulo-regalos">Regalos del plan anual</h2>
-      <p class="sub">Pagas el año completo (₡90 000) y escoges uno de estos para tu negocio.</p>
+      <p class="sub">Todo plan anual trae un regalo, también después de los primeros 10 negocios. Escoges uno de estos para tu negocio; con el tiempo vamos a sumar más y mejores opciones.</p>
       <ul class="lista-regalos">
         <li>
           <img src="regalos/escaner.svg" alt="Dibujo de un escáner de códigos con base" width="640" height="480" loading="lazy">
@@ -416,7 +511,7 @@
           <a href="https://wa.me/50684371131?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20DYAMS%20con%20la%20p%C3%A1gina%20web%20de%20regalo">Quiero este</a></div>
         </li>
       </ul>
-      <p class="nota">Las imágenes son ilustrativas: la marca y el modelo dependen de lo que haya disponible. Un regalo por negocio.</p>
+      <p class="nota">Las imágenes son ilustrativas: la marca y el modelo dependen de lo que haya disponible. Un regalo por negocio cada vez que pagas el año. Vamos a ir sumando más opciones.</p>
       </div>
     </section>
 
