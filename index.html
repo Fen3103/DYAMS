@@ -297,33 +297,49 @@
     .con-apartados .portada.activo { animation: none; }
   }
 
-  /* Video: pantalla grande con la franja de la D debajo, como la impresora del tiquete. */
-  .video { padding: 24px 0 56px; }
-  .video h2 { margin: 0 0 6px; }
-  .video .intro { margin: 0 0 22px; }
-  .marco-video { position: relative; border-radius: 18px; padding: 10px; background: var(--azul-hondo); box-shadow: 0 30px 60px -30px rgba(14, 26, 58, 0.7); }
-  .marco-video::after { content: ""; display: block; height: 10px; margin: 10px auto 0; width: 38%; border-radius: 2px 999px 999px 2px; background: var(--franja); }
-  .marco-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #0B1638; }
+  /* Video: banda oscura de lado a lado; texto a la izquierda y el video dentro de una computadora. */
+  .video { padding: 72px 0; margin: 0 0 56px; }
+  .video-grilla { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+  .video h2 { margin: 0 0 12px; }
+  .video .intro { margin: 0 0 26px; }
+  .cuatro { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 14px; }
+  .cuatro li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 14px; align-items: baseline; color: var(--suave); }
+  .cuatro li::before { content: ""; width: 18px; height: 10px; border-radius: 2px 999px 999px 2px; background: var(--franja); transform: translateY(-1px); }
+  .cuatro b { color: var(--tinta); font: 700 1.1rem/1.3 "Bricolage Grotesque", sans-serif; margin-right: 6px; }
+
+  /* La computadora: pantalla con borde, cuello y base con la franja de la D. */
+  .computadora { position: relative; }
+  .pantalla-video { position: relative; padding: 12px; border-radius: 16px; background: #050B1E; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 40px 70px -30px rgba(0, 0, 0, 0.75); }
+  .pantalla-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #0B1638; }
+  .cuello { width: 16%; height: 34px; margin: 0 auto; background: linear-gradient(#0A1636, #14285E); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+  .base { width: 40%; height: 12px; margin: 0 auto; border-radius: 2px 999px 999px 2px; background: var(--franja); }
   .reproducir {
-    position: absolute; inset: 10px 10px 30px; display: grid; place-items: center; gap: 12px; align-content: center;
-    border: 0; border-radius: 10px; background: rgba(10, 20, 48, 0.35); color: #FFFFFF; cursor: pointer;
-    font: 700 1.1rem/1 "Bricolage Grotesque", sans-serif;
+    position: absolute; inset: 12px; display: grid; place-items: center; align-content: center; gap: 18px; padding: 24px;
+    border: 0; border-radius: 6px; color: #FFFFFF; cursor: pointer;
+    background: radial-gradient(70% 90% at 50% 40%, #13265C, #0B1638 70%);
   }
-  .reproducir .circulo { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--franja); color: #1B1406; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.15s ease; }
+  .reproducir[hidden] { display: none; }
+  .portada-video { display: grid; gap: 8px; text-align: center; }
+  .pv-chico { font: 400 clamp(0.8rem, 1.3vw, 1rem)/1.3 "Atkinson Hyperlegible", sans-serif; color: #C9D4F2; }
+  .pv-grande { font: 800 clamp(1.15rem, 2.6vw, 2rem)/1.15 "Bricolage Grotesque", sans-serif; color: #FFFFFF; }
+  .pv-grande em { font-style: normal; color: var(--franja); }
+  .reproducir .circulo { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--franja); color: #1B1406; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.15s ease; }
   .reproducir:hover .circulo { transform: scale(1.06); }
   .reproducir:focus-visible { outline: 3px solid var(--franja); outline-offset: 4px; }
-  .reproducir[hidden] { display: none; }
-  /* Portada del video hecha con texto (igual a su primera escena), así no pesa nada. */
-  .reproducir { background: radial-gradient(70% 90% at 50% 40%, #13265C, #0B1638 70%); grid-template-rows: auto auto auto; gap: 20px; padding: 24px; }
-  .portada-video { display: grid; gap: 8px; text-align: center; }
-  .pv-chico { font: 400 clamp(0.85rem, 1.6vw, 1.05rem)/1.3 "Atkinson Hyperlegible", sans-serif; color: #C9D4F2; }
-  .pv-grande { font: 800 clamp(1.3rem, 3.6vw, 2.4rem)/1.15 "Bricolage Grotesque", sans-serif; color: #FFFFFF; }
-  .pv-grande em { font-style: normal; color: var(--franja); }
-  .pv-boton { font: 700 1rem/1 "Atkinson Hyperlegible", sans-serif; color: #C9D4F2; }
-  .reproducir .circulo { order: 2; }
-  .pv-boton { order: 3; }
-  @media (max-width: 560px) { .reproducir .circulo { width: 60px; height: 60px; } .reproducir { gap: 12px; } }
+  .pv-boton { font: 700 0.95rem/1 "Atkinson Hyperlegible", sans-serif; color: #C9D4F2; }
   @media (prefers-reduced-motion: reduce) { .reproducir .circulo { transition: none; } }
+  @media (max-width: 860px) {
+    .video { padding: 48px 0; }
+    .video-grilla { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .computadora { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .reproducir { gap: 10px; padding: 12px; }
+    .reproducir .circulo { width: 52px; height: 52px; }
+    .reproducir .circulo svg { width: 24px; height: 24px; }
+    .pv-chico, .pv-boton { display: none; }
+    .cuello { height: 22px; }
+  }
 
   .pantallas { padding: 8px 0 64px; }
   .pantallas-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -404,20 +420,35 @@
       </div>
       </div>
 
-      <div class="video">
-        <h2>DYAMS en un minuto</h2>
-        <p class="intro">Facturar, controlar, cobrar y decidir, todo desde la misma caja.</p>
-        <div class="marco-video">
-          <video id="video-dyams" src="video/dyams.mp4" preload="none" playsinline width="1920" height="1080"
-            aria-label="Video de presentación de DYAMS ERP"></video>
-          <button type="button" class="reproducir" id="reproducir" aria-label="Ver el video de DYAMS">
-            <span class="circulo"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
-            <span class="portada-video">
-              <span class="pv-chico">Administrar un negocio no es solo vender.</span>
-              <span class="pv-grande">Facturar. Controlar. Cobrar. <em>Decidir.</em></span>
-            </span>
-            <span class="pv-boton">Ver el video · 1 minuto</span>
-          </button>
+      <div class="video banda">
+        <div class="video-grilla">
+          <div>
+            <h2>Míralo funcionar</h2>
+            <p class="intro">Un minuto para ver cómo DYAMS lleva el día de tu negocio.</p>
+            <ul class="cuatro">
+              <li><span><b>Facturar.</b>Factura electrónica a Hacienda en segundos.</span></li>
+              <li><span><b>Controlar.</b>Inventario y personal siempre al día.</span></li>
+              <li><span><b>Cobrar.</b>Efectivo, tarjeta y SINPE en la misma caja.</span></li>
+              <li><span><b>Decidir.</b>Reportes claros para saber qué se vende y qué no.</span></li>
+            </ul>
+            <a class="boton boton-franja" href="#planes">Ver los planes</a>
+          </div>
+          <div class="computadora">
+            <div class="pantalla-video">
+              <video id="video-dyams" src="video/dyams.mp4" preload="none" playsinline width="1920" height="1080"
+                aria-label="Video de presentación de DYAMS ERP"></video>
+              <button type="button" class="reproducir" id="reproducir" aria-label="Ver el video de DYAMS, 1 minuto">
+                <span class="portada-video">
+                  <span class="pv-chico">Administrar un negocio no es solo vender.</span>
+                  <span class="pv-grande">Facturar. Controlar. Cobrar. <em>Decidir.</em></span>
+                </span>
+                <span class="circulo"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+                <span class="pv-boton">Ver el video · 1 minuto</span>
+              </button>
+            </div>
+            <div class="cuello" aria-hidden="true"></div>
+            <div class="base" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
