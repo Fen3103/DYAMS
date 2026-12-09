@@ -298,7 +298,7 @@
   }
 
   /* Video: banda oscura de lado a lado; texto a la izquierda y el video dentro de una computadora. */
-  .video { padding: 72px 0; margin: 0 0 56px; }
+  .video { padding: 72px 0; margin: 0; }
   .video-grilla { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
   .video h2 { margin: 0 0 12px; }
   .video .intro { margin: 0 0 26px; }
@@ -306,6 +306,19 @@
   .cuatro li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 14px; align-items: baseline; color: var(--suave); }
   .cuatro li::before { content: ""; width: 18px; height: 10px; border-radius: 2px 999px 999px 2px; background: var(--franja); transform: translateY(-1px); }
   .cuatro b { color: var(--tinta); font: 700 1.1rem/1.3 "Bricolage Grotesque", sans-serif; margin-right: 6px; }
+
+  /* Capturas chicas dentro de la banda del video; se abren en grande. */
+  .mini-titulo { margin: 0 0 10px; font-weight: 700; color: var(--tinta); }
+  .miniaturas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 28px; max-width: 420px; }
+  .miniatura { display: grid; gap: 6px; padding: 0; border: 0; background: none; color: var(--suave); font: 400 0.9rem/1.2 "Atkinson Hyperlegible", sans-serif; text-align: left; cursor: zoom-in; }
+  .miniatura img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--linea); transition: box-shadow 0.15s ease; }
+  .miniatura:hover img { box-shadow: 0 0 0 2px var(--franja); }
+  .miniatura:focus-visible { outline: 3px solid var(--franja); outline-offset: 3px; border-radius: 8px; }
+  .visor { width: min(1200px, calc(100vw - 32px)); padding: 16px; border: 0; border-radius: 14px; background: var(--superficie); color: var(--tinta); }
+  .visor::backdrop { background: rgba(5, 11, 30, 0.8); }
+  .visor img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .visor p { margin: 12px 0; color: var(--suave); }
+  .visor form { display: flex; justify-content: flex-end; margin: 0; }
 
   /* La computadora: pantalla con borde, cuello y base con la franja de la D. */
   .computadora { position: relative; }
@@ -341,15 +354,8 @@
     .cuello { height: 22px; }
   }
 
-  .pantallas { padding: 8px 0 64px; }
-  .pantallas-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .pantallas figure { margin: 0; }
-  .pantallas img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linea), 0 24px 44px -26px rgba(14, 26, 58, 0.55); }
-  .pantallas figcaption { margin-top: 12px; color: var(--suave); }
-  .pantallas figcaption b { color: var(--tinta); }
 
   @media (max-width: 860px) {
-    .pantallas-grilla { grid-template-columns: minmax(0, 1fr); }
     .encabezado { flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: 8px; }
     .navegacion { display: grid; grid-template-columns: auto auto auto auto; justify-content: space-between; gap: 2px; }
     .navegacion a { padding: 8px 9px; font-size: 0.97rem; }
@@ -431,6 +437,17 @@
               <li><span><b>Cobrar.</b>Efectivo, tarjeta y SINPE en la misma caja.</span></li>
               <li><span><b>Decidir.</b>Reportes claros para saber qué se vende y qué no.</span></li>
             </ul>
+            <p class="mini-titulo">Pantallas reales del programa</p>
+            <div class="miniaturas">
+              <button type="button" class="miniatura" data-grande="capturas/caja.jpg" data-texto="La caja. Escaneas o buscas el producto y cobras con efectivo, tarjeta o SINPE.">
+                <img src="capturas/caja.jpg" alt="La caja de DYAMS con una venta de cinco productos y el total a cobrar" width="1440" height="756" loading="lazy">
+                <span>La caja</span>
+              </button>
+              <button type="button" class="miniatura" data-grande="capturas/inventario.jpg" data-texto="El inventario. Existencias, costo y precio de cada producto, y aviso de lo que hay que reponer.">
+                <img src="capturas/inventario.jpg" alt="El inventario de DYAMS con existencias, costos, precios y un producto por reponer" width="1440" height="756" loading="lazy">
+                <span>El inventario</span>
+              </button>
+            </div>
             <a class="boton boton-franja" href="#planes">Ver los planes</a>
           </div>
           <div class="computadora">
@@ -449,21 +466,6 @@
             <div class="cuello" aria-hidden="true"></div>
             <div class="base" aria-hidden="true"></div>
           </div>
-        </div>
-      </div>
-
-      <div class="pantallas">
-        <h2>Así se ve DYAMS</h2>
-        <p class="intro">Pantallas reales del programa, con un negocio de prueba.</p>
-        <div class="pantallas-grilla">
-          <figure>
-            <img src="capturas/caja.jpg" alt="La caja de DYAMS con una venta de cinco productos y el total a cobrar" width="1440" height="756" loading="lazy">
-            <figcaption><b>La caja.</b> Escaneas o buscas el producto y cobras con efectivo, tarjeta o SINPE.</figcaption>
-          </figure>
-          <figure>
-            <img src="capturas/inventario.jpg" alt="El inventario de DYAMS con existencias, costos, precios y un producto por reponer" width="1440" height="756" loading="lazy">
-            <figcaption><b>El inventario.</b> Existencias, costo y precio de cada producto, y aviso de lo que hay que reponer.</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -651,6 +653,11 @@
         </div>
       </div>
     </section>
+    <dialog class="visor" id="visor" aria-label="Pantalla de DYAMS en grande">
+      <img id="visor-img" src="" alt="">
+      <p id="visor-texto"></p>
+      <form method="dialog"><button class="boton" type="submit">Cerrar</button></form>
+    </dialog>
   </main>
 
   <footer class="banda">
@@ -691,6 +698,19 @@
     });
     // Si se cambia de apartado, el video se pausa.
     window.addEventListener('hashchange', () => video.pause());
+  })();
+
+  // Capturas: al tocar una se abre en grande; se cierra con el botón, Esc o tocando afuera.
+  (() => {
+    const visor = document.getElementById('visor');
+    document.querySelectorAll('.miniatura').forEach((m) => m.addEventListener('click', () => {
+      const img = document.getElementById('visor-img');
+      img.src = m.dataset.grande;
+      img.alt = m.querySelector('img').alt;
+      document.getElementById('visor-texto').textContent = m.dataset.texto;
+      visor.showModal();
+    }));
+    visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
   })();
 
   // Versión y tamaño del instalador: se leen de la última publicación, así nunca quedan viejos.
