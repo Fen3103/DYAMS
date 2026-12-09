@@ -348,14 +348,14 @@
         <h1>Todo tu negocio en una sola computadora</h1>
         <p class="bajada">Cobra, factura a Hacienda, lleva el inventario y el horario de tu personal. Funciona aunque se vaya el internet.</p>
         <a class="boton-descargar" href="https://github.com/Fen3103/DYAMS/releases/latest/download/DYAMS-ERP-Setup.exe">Descargar para Windows <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg></a>
-        <p class="datos"><a href="#planes"><strong>Prueba 14 días gratis</strong></a> para Windows 10 y 11 (64 bits). Versión <strong>2.0.0</strong>, 57 MB.</p>
+        <p class="datos"><a href="#planes"><strong>Prueba 14 días gratis</strong></a> para Windows 10 y 11 (64 bits). <span id="version">Versión <strong>2.0.0</strong>, 57 MB.</span></p>
         <p class="datos datos-regalo"><strong>Plan anual con regalo:</strong> escáner, impresora portátil, teclado y mouse o la página web de tu negocio. <a href="#regalos">Ver los regalos →</a></p>
       </div>
 
       <div class="escena">
         <div class="impresora" aria-hidden="true"><span></span></div>
         <div class="tiquete-sombra">
-          <div class="tiquete" role="img" aria-label="Tiquete: cobra en la caja, factura electrónica, inventario con CABYS, personal con su PIN y funciona sin internet. Primeros 3 meses: 0 colones.">
+          <div class="tiquete" role="img" aria-label="Tiquete: cobra en la caja, factura electrónica, inventario con CABYS, personal con su PIN y funciona sin internet. Prueba de 14 días: 0 colones.">
             <p class="t-marca"><img src="logo.svg" alt="" width="34" height="34"> DYAMS ERP</p>
             <p class="t-centro">Tiquete de bienvenida</p>
             <p class="t-centro t-suave">Tu negocio · Costa Rica</p>
@@ -368,7 +368,7 @@
               <li><span>Sin internet<small>sigue vendiendo igual</small></span><b>✓</b></li>
             </ul>
             <p class="t-raya"></p>
-            <p class="t-total"><span>Primeros 3 meses</span><span>₡0</span></p>
+            <p class="t-total"><span>Prueba 14 días</span><span>₡0</span></p>
             <p class="t-centro t-sello">✓ Aceptada por Hacienda</p>
             <p class="t-centro t-suave">¡Gracias por su compra!</p>
           </div>
@@ -462,7 +462,7 @@
       <div class="oferta">
         <div>
           <h2 id="titulo-prueba">Oferta para los primeros 10 negocios</h2>
-          <p class="intro">Esta es la versión de prueba de DYAMS. Los primeros 10 negocios que se sumen la usan <b>3 meses gratis</b> y después pagan <b>₡7 500 al mes durante un año</b>, en vez de ₡11 900. Si pagas el año completo (₡90 000), también te llevas <b>un regalo para tu negocio</b>, como todo plan anual.</p>
+          <p class="intro">Todos pueden probar DYAMS 14 días gratis. Para los primeros 10 negocios que se sumen, la prueba es más larga: <b>3 meses gratis</b> y después pagan <b>₡7 500 al mes durante un año</b>, en vez de ₡11 900. Si pagas el año completo (₡90 000), también te llevas <b>un regalo para tu negocio</b>, como todo plan anual.</p>
           <a class="ver-regalos" href="#regalos">Mira los regalos del plan anual ↓</a>
           <ul class="incluye">
             <li>Al apartar tu lugar te damos tu código de activación: sin él, DYAMS no abre.</li>
@@ -601,6 +601,20 @@
     };
     window.addEventListener('hashchange', () => mostrar(true));
     mostrar(false);
+  })();
+
+  // Versión y tamaño del instalador: se leen de la última publicación, así nunca quedan viejos.
+  (async () => {
+    try {
+      const r = await fetch('https://api.github.com/repos/Fen3103/DYAMS/releases/latest');
+      if (!r.ok) return;
+      const datos = await r.json();
+      const version = String(datos.tag_name || '').replace(/^v/i, '');
+      const instalador = (datos.assets || []).find((a) => a.name === 'DYAMS-ERP-Setup.exe');
+      if (!/^\d+\.\d+\.\d+$/.test(version) || !instalador) return;
+      const mb = Math.round(instalador.size / 1048576);
+      document.getElementById('version').innerHTML = `Versión <strong>${version}</strong>, ${mb} MB.`;
+    } catch { /* sin internet: queda el texto de la página */ }
   })();
 
   // Los lugares apartados se cambian en cupos.json (un número del 0 al 10), sin tocar esta página.
