@@ -182,6 +182,12 @@
   .todo-incluido > p { margin: 0 0 16px; color: var(--suave); }
   .todo-incluido ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; }
   .todo-incluido li { position: relative; padding-left: 30px; }
+  .todo-incluido li b { color: var(--tinta); }
+  #plantillas .todo-incluido { margin-top: 0; }
+  .rubros { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .rubros > div { padding: 18px 20px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--franja); }
+  .rubros h3 { margin: 0 0 6px; font: 800 1.1rem/1.3 "Bricolage Grotesque", sans-serif; }
+  .rubros p { margin: 0; color: var(--suave); line-height: 1.6; }
   .todo-incluido li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 18px; height: 10px; border-radius: 2px 999px 999px 2px; background: var(--franja); }
   @media (max-width: 860px) { .planes { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
   @media (prefers-color-scheme: dark) { .plan-prueba { border-color: #6F8BDA; } }
@@ -384,6 +390,7 @@
     </a>
     <nav class="navegacion" aria-label="Secciones">
       <a href="#inicio">Inicio</a>
+      <a href="#plantillas">Plantillas</a>
       <a href="#planes">Planes</a>
       <a href="#prueba">Primeros 10</a>
       <a href="#instalar">Instalar</a>
@@ -470,6 +477,32 @@
       </div>
     </section>
 
+    <section id="plantillas" class="apartado" aria-labelledby="titulo-plantillas">
+      <h2 id="titulo-plantillas">Una plantilla para tu tipo de negocio</h2>
+      <p class="intro">Al crear tu negocio escoges tu actividad entre <b>31 plantillas</b> y DYAMS se acomoda a ella desde el primer día. Todo se puede cambiar después en Configuración.</p>
+
+      <div class="todo-incluido">
+        <h3>Qué deja listo la plantilla</h3>
+        <ul>
+          <li><span><b>Los módulos que usas.</b> Una barbería ve Citas y Servicios; una ferretería, Inventario y Proveedores. Lo demás no estorba.</span></li>
+          <li><span><b>La forma de cobrar.</b> Venta rápida, venta por peso, mesas y cuentas abiertas, servicios con cita u órdenes de trabajo.</span></li>
+          <li><span><b>Los ajustes del rubro.</b> Horario y duración de las citas, unidad del inventario (unidad o kilo), aviso de lo que se acaba y si das crédito.</span></li>
+          <li><span><b>Tus productos son tuyos.</b> No trae productos inventados que tengas que borrar: cargas los tuyos y DYAMS te sugiere el código CABYS de cada uno.</span></li>
+        </ul>
+      </div>
+
+      <div class="rubros">
+        <div><h3>Comercio</h3><p>Tienda / Mini super · Ferretería · Farmacia · Distribuidora · Ropa / Boutique · Librería / Bazar · Licorera / Depósito · Agroveterinaria · Repuestos de autos · Floristería</p></div>
+        <div><h3>Comida y bebida</h3><p>Restaurante / Soda · Panadería / Repostería · Bar / Cantina · Carnicería / Verdulería</p></div>
+        <div><h3>Belleza y bienestar</h3><p>Barbería / Salón · Uñas / Estética · Gimnasio · Spa / Tatuajes / Masajes</p></div>
+        <div><h3>Salud</h3><p>Clínica / Consultorio · Clínica dental · Fisioterapia / Terapia · Veterinaria · Óptica</p></div>
+        <div><h3>Talleres y servicios</h3><p>Taller / Reparaciones · Tapicería · Lavacar · Servicios profesionales · Celulares / Electrónica · Lavandería</p></div>
+        <div><h3>Educación y otros</h3><p>Academia / Clases · Plantilla en blanco, para empezar simple y activar solo lo que necesitas</p></div>
+      </div>
+
+      <p class="precio-normal">¿Tu negocio no aparece? Escoge la más parecida o la plantilla en blanco: todas traen los mismos módulos y ninguno se cobra aparte. <a href="#planes">Ver los planes →</a></p>
+    </section>
+
     <section id="planes" class="apartado" aria-labelledby="titulo-planes">
       <h2 id="titulo-planes">Planes</h2>
       <p class="intro planes-intro">No hay versión básica ni pro: los tres planes traen <b>todo DYAMS</b>. Lo único que cambia es cuánto dura, cuánto pagas y si te llevas un regalo.</p>
@@ -523,6 +556,7 @@
         <h3>Lo que traen los tres planes</h3>
         <p>Nada queda bloqueado según el plan.</p>
         <ul>
+          <li>Plantilla para tu tipo de negocio (31 rubros)</li>
           <li>Caja con efectivo, tarjeta y SINPE</li>
           <li>Factura electrónica de Hacienda (versión 4.4)</li>
           <li>Inventario con CABYS y aviso de lo que se acaba</li>
@@ -607,7 +641,7 @@
         </li>
         <li>
           <h3>Activa y crea tu negocio</h3>
-          <p>Escribe el código de activación que te damos por WhatsApp. Después pon el nombre del negocio, tu correo, una contraseña y tu PIN de 4 números.</p>
+          <p>Escribe el código de activación que te damos por WhatsApp. Después pon el nombre del negocio, tu correo, una contraseña y tu PIN de 4 números, y escoge la plantilla de tu tipo de negocio.</p>
         </li>
       </ol>
 
